@@ -19,7 +19,8 @@ export default defineRailway(() => {
     source: github,
     healthcheck: "/health",
     healthcheckTimeout: 60,
-    deploy: { sleepApplication: true },
+    // Allow in-flight API requests to complete during a deployment replacement.
+    deploy: { sleepApplication: true, drainingSeconds: 30 },
   });
   const publisher = service("goals-publisher", {
     source: github,
