@@ -48,6 +48,13 @@ after the CI and security checks pass; a failing check leaves production on the 
 deployment. Roll back by redeploying an earlier deployment in Railway. `railway up` is no
 longer used.
 
+The Railway definition gives `goals-api` a 30-second drain when a deployment
+replaces it. Before applying the configuration, review `railway config plan`
+and verify in a non-production environment that an in-flight request completes
+during replacement. When upgrading to a CellKit release that supports
+`CELL_GRACEFUL_SHUTDOWN_SECONDS`, set it to 20 to leave time for the host's
+shutdown deadline. This setting applies to the API service.
+
 Railway variables: `SENTRY_DSN` (error reporting; unset = off, see
 `cellkit/_sentry.py` in platform-cellkit), `GOALS_DB_MODE=hosted`, `GOALS_DB_URL_API`,
 `GOALS_JWT_PUBLIC_KEY_PEM`, `GOALS_JWT_ISSUER`, `EMPIRE_PLATFORM_URL`, and for the publisher `GOALS_DB_URL_PUBLISHER` and `GOALS_PUBLISHER_TOKEN`.
